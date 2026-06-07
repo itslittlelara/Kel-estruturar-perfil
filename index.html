@@ -1,0 +1,340 @@
+
+<h2 class="sr-only">Plano prático de estruturação para professora de cerâmica — produto digital de mini-aulinhas com moldes prontos</h2>
+
+<style>
+  .plan-root { font-family: var(--font-sans); padding: 1.5rem 0; }
+  .phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .phase-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .phase-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+  .phase-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+  .phase-block { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 1.25rem; background: var(--color-background-primary); }
+  .task-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .task-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; }
+  .task-label { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 3px; }
+  .task-text { font-size: 13px; color: var(--color-text-primary); margin: 0; line-height: 1.5; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.25rem 0; }
+  .section-label { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 8px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill { font-size: 12px; padding: 3px 10px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); background: var(--color-background-secondary); }
+  .highlight-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
+  .metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; }
+  .metric-label { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 2px; }
+  .metric-val { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+  .timeline { display: flex; gap: 0; margin: 1rem 0 0; }
+  .tl-item { flex: 1; position: relative; padding: 0 0 0 12px; border-left: 2px solid var(--color-border-tertiary); }
+  .tl-item:first-child { border-left-color: #1D9E75; }
+  .tl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-border-tertiary); position: absolute; left: -5px; top: 2px; }
+  .tl-item:first-child .tl-dot { background: #1D9E75; }
+  .tl-time { font-size: 11px; color: var(--color-text-tertiary); margin: 0 0 2px; }
+  .tl-desc { font-size: 12px; color: var(--color-text-primary); margin: 0; line-height: 1.4; }
+  .warn-box { background: #FAEEDA; border-radius: var(--border-radius-md); padding: 10px 14px; margin-top: 12px; }
+  .warn-text { font-size: 13px; color: #633806; margin: 0; }
+  .checklist { list-style: none; padding: 0; margin: 10px 0 0; }
+  .checklist li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--color-text-primary); padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); line-height: 1.45; }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon { color: #1D9E75; font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .nav-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .nav-btn { font-size: 12px; padding: 5px 14px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); background: var(--color-background-secondary); color: var(--color-text-secondary); cursor: pointer; transition: background 0.15s; }
+  .nav-btn.active { background: #1D9E75; color: #fff; border-color: #1D9E75; }
+  .phase-section { display: none; }
+  .phase-section.visible { display: block; }
+  .expand-btn { font-size: 12px; color: #1D9E75; background: none; border: none; cursor: pointer; padding: 0; margin-top: 8px; }
+</style>
+
+<div class="plan-root">
+  <div class="nav-row" id="nav">
+    <button class="nav-btn active" onclick="show('fase1',this)"><i class="ti ti-layout-grid" aria-hidden="true"></i> Fase 1 — Perfil</button>
+    <button class="nav-btn" onclick="show('fase2',this)"><i class="ti ti-edit" aria-hidden="true"></i> Fase 2 — Conteúdo</button>
+    <button class="nav-btn" onclick="show('fase3',this)"><i class="ti ti-device-mobile" aria-hidden="true"></i> Fase 3 — Produto</button>
+    <button class="nav-btn" onclick="show('fase4',this)"><i class="ti ti-speakerphone" aria-hidden="true"></i> Fase 4 — Tráfego</button>
+  </div>
+
+  <!-- FASE 1 -->
+  <div class="phase-section visible" id="fase1">
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-badge" style="background:#E1F5EE;color:#0F6E56;">Semanas 1–2</span>
+        <div>
+          <p class="phase-title">Estruturar o perfil e identidade</p>
+          <p class="phase-sub">Antes de qualquer conteúdo, o perfil precisa comunicar claramente o que ela vende</p>
+        </div>
+      </div>
+
+      <p class="section-label">Bio — estrutura em 3 linhas</p>
+      <div class="task-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div class="task-card">
+          <p class="task-label">Linha 1</p>
+          <p class="task-text">Quem ela é + o que ensina<br><em style="color:var(--color-text-secondary);">"Professora de cerâmica artesanal"</em></p>
+        </div>
+        <div class="task-card">
+          <p class="task-label">Linha 2</p>
+          <p class="task-text">O que a seguidora ganha<br><em style="color:var(--color-text-secondary);">"Moldes + passo a passo para criar em casa"</em></p>
+        </div>
+        <div class="task-card">
+          <p class="task-label">Linha 3</p>
+          <p class="task-text">CTA com link<br><em style="color:var(--color-text-secondary);">"↓ Acesse a mini-aulinha"</em></p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <p class="section-label">Destaques obrigatórios</p>
+      <div class="pill-row">
+        <span class="pill"><i class="ti ti-player-play" aria-hidden="true"></i> Comece aqui</span>
+        <span class="pill"><i class="ti ti-file-description" aria-hidden="true"></i> Moldes / Produtos</span>
+        <span class="pill"><i class="ti ti-clock" aria-hidden="true"></i> Processo</span>
+        <span class="pill"><i class="ti ti-star" aria-hidden="true"></i> Resultados alunos</span>
+        <span class="pill"><i class="ti ti-user" aria-hidden="true"></i> Sobre mim</span>
+      </div>
+
+      <hr class="divider">
+
+      <p class="section-label">Posts fixados (topo do perfil)</p>
+      <ul class="checklist">
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Quem sou + minha história com cerâmica (gera conexão)</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>O que você vai aprender comigo / o que eu ofereço</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Como comprar / começar (CTA direto para o produto)</li>
+      </ul>
+
+      <hr class="divider">
+
+      <p class="section-label">Identidade visual — paleta sugerida</p>
+      <div class="highlight-row">
+        <div class="metric" style="background:#F5F0E8;">
+          <p class="metric-label" style="color:#633806;">Areia / fundo</p>
+          <p class="metric-val" style="color:#4A3728;font-size:13px;">#F5F0E8</p>
+        </div>
+        <div class="metric" style="background:#D4B896;">
+          <p class="metric-label" style="color:#4A3728;">Terracota claro</p>
+          <p class="metric-val" style="color:#4A3728;font-size:13px;">#D4B896</p>
+        </div>
+        <div class="metric" style="background:#8B6952;">
+          <p class="metric-label" style="color:#F5F0E8;">Argila</p>
+          <p class="metric-val" style="color:#F5F0E8;font-size:13px;">#8B6952</p>
+        </div>
+        <div class="metric" style="background:#3D2B1F;">
+          <p class="metric-label" style="color:#D4B896;">Escuro / texto</p>
+          <p class="metric-val" style="color:#D4B896;font-size:13px;">#3D2B1F</p>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-top:10px;">
+        <p class="warn-text"><i class="ti ti-info-circle" aria-hidden="true"></i> Usar a mesma paleta em capas de reels, stories e feed. Consistência visual = perfil profissional.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="phase-section" id="fase2">
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-badge" style="background:#E1F5EE;color:#0F6E56;">Semanas 3–8</span>
+        <div>
+          <p class="phase-title">Estratégia de conteúdo (30 dias)</p>
+          <p class="phase-sub">Construir autoridade e aquecer a audiência antes de vender</p>
+        </div>
+      </div>
+
+      <p class="section-label">5 quadros fixos (formatos repetíveis)</p>
+      <div class="task-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="task-card">
+          <p class="task-label"><i class="ti ti-player-record" aria-hidden="true"></i> Quadro 1 — Processo</p>
+          <p class="task-text">Croqui → modelagem → acabamento → peça pronta. Mostra o trabalho e gera desejo.</p>
+        </div>
+        <div class="task-card">
+          <p class="task-label"><i class="ti ti-bulb" aria-hidden="true"></i> Quadro 2 — Dica técnica</p>
+          <p class="task-text">Pílulas curtas: como secar sem trincar, tipos de argila, ferramentas essenciais.</p>
+        </div>
+        <div class="task-card">
+          <p class="task-label"><i class="ti ti-arrows-exchange" aria-hidden="true"></i> Quadro 3 — Antes e depois</p>
+          <p class="task-text">Resultado de aluna ou peça propria. Prova de que o método funciona.</p>
+        </div>
+        <div class="task-card">
+          <p class="task-label"><i class="ti ti-shopping-cart" aria-hidden="true"></i> Quadro 4 — Peça à venda</p>
+          <p class="task-text">Dump/galeria da peça com preço, link e call-to-action direto.</p>
+        </div>
+        <div class="task-card" style="grid-column: 1 / -1;">
+          <p class="task-label"><i class="ti ti-user" aria-hidden="true"></i> Quadro 5 — Bastidores / pessoa</p>
+          <p class="task-text">Humaniza o perfil. Mostrar o estúdio, erros, rotina, motivação. Cria conexão com a seguidora.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <p class="section-label">Cadência semanal sugerida</p>
+      <div class="task-grid" style="grid-template-columns: repeat(5, 1fr);">
+        <div class="task-card" style="text-align:center;">
+          <p class="task-label">Seg</p>
+          <p class="task-text" style="font-size:12px;">Dica técnica (reel curto)</p>
+        </div>
+        <div class="task-card" style="text-align:center;">
+          <p class="task-label">Ter</p>
+          <p class="task-text" style="font-size:12px;">Story bastidores</p>
+        </div>
+        <div class="task-card" style="text-align:center;">
+          <p class="task-label">Qua</p>
+          <p class="task-text" style="font-size:12px;">Processo (reel)</p>
+        </div>
+        <div class="task-card" style="text-align:center;">
+          <p class="task-label">Sex</p>
+          <p class="task-text" style="font-size:12px;">Antes e depois ou peça à venda</p>
+        </div>
+        <div class="task-card" style="text-align:center;">
+          <p class="task-label">Sáb</p>
+          <p class="task-text" style="font-size:12px;">Story pessoal / bastidores</p>
+        </div>
+      </div>
+      <div class="warn-box">
+        <p class="warn-text"><i class="ti ti-clock" aria-hidden="true"></i> Gravar em lote: 1 tarde por semana = 4–5 vídeos prontos. Diminui o bloqueio criativo e mantém consistência.</p>
+      </div>
+
+      <hr class="divider">
+
+      <p class="section-label">Banco de ideias — primeiros 15 conteúdos</p>
+      <ul class="checklist">
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Ferramentas que uso no dia a dia (mostra especialidade)</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Erros comuns de iniciante — e como evitar</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Como secar a peça sem trincar</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Tipos de argila: qual usar para cada peça</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Esmaltação na prática (processo rápido)</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Do croqui à peça pronta (série / carrossel)</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Por que comecei com cerâmica (história pessoal)</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Meu estúdio / setup de trabalho</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="phase-section" id="fase3">
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-badge" style="background:#E1F5EE;color:#0F6E56;">Meses 2–3</span>
+        <div>
+          <p class="phase-title">Criar e lançar o produto digital</p>
+          <p class="phase-sub">Mini-aulinhas: molde pronto + vídeo passo a passo</p>
+        </div>
+      </div>
+
+      <p class="section-label">Estrutura do produto MVP</p>
+      <div class="task-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="task-card">
+          <p class="task-label"><i class="ti ti-file-download" aria-hidden="true"></i> Entregável</p>
+          <p class="task-text">1 molde em PDF (medidas, esquema, dicas) + 1 vídeo passo a passo (10–20 min)</p>
+        </div>
+        <div class="task-card">
+          <p class="task-label"><i class="ti ti-video" aria-hidden="true"></i> Estrutura do vídeo</p>
+          <p class="task-text">Intro (materiais) → passo a passo → secagem/queima → peça finalizada</p>
+        </div>
+        <div class="task-card">
+          <p class="task-label"><i class="ti ti-currency-dollar" aria-hidden="true"></i> Formato de venda</p>
+          <p class="task-text">Unitário (avulso) → depois pack de 3 → depois assinatura mensal com moldes novos</p>
+        </div>
+        <div class="task-card">
+          <p class="task-label"><i class="ti ti-world" aria-hidden="true"></i> Plataforma</p>
+          <p class="task-text">Hotmart ou Gumroad. Entrega automática. Sem atrito manual no processo de compra.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <p class="section-label">Linha de evolução do produto</p>
+      <div class="timeline">
+        <div class="tl-item" style="border-left-color:#1D9E75;">
+          <div class="tl-dot" style="background:#1D9E75;"></div>
+          <p class="tl-time">Mês 2</p>
+          <p class="tl-desc">1 molde + vídeo MVP. Valida formato e precificação.</p>
+        </div>
+        <div class="tl-item" style="padding-left:16px;">
+          <div class="tl-dot"></div>
+          <p class="tl-time">Mês 3–4</p>
+          <p class="tl-desc">Pack com 3 moldes. Aumenta ticket médio.</p>
+        </div>
+        <div class="tl-item" style="padding-left:16px;">
+          <div class="tl-dot"></div>
+          <p class="tl-time">Mês 5+</p>
+          <p class="tl-desc">Assinatura mensal + live de dúvidas. Receita recorrente.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <p class="section-label">Conteúdo de lançamento (sequência)</p>
+      <ul class="checklist">
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Semana antes: stories de bastidores mostrando a produção do molde</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>3 dias antes: reel mostrando a peça pronta com "link na bio em breve"</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Dia do lançamento: reel + stories + link direto</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Pós-lançamento: mostrar resultados de quem comprou (prova social)</li>
+      </ul>
+
+      <div class="warn-box">
+        <p class="warn-text"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Garantir checkout sem atrito: testar o fluxo de compra antes de divulgar. Mensagem ruim no checkout = venda perdida.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 4 -->
+  <div class="phase-section" id="fase4">
+    <div class="phase-block">
+      <div class="phase-header">
+        <span class="phase-badge" style="background:#E1F5EE;color:#0F6E56;">Mês 2 em diante</span>
+        <div>
+          <p class="phase-title">Tráfego pago (quando o perfil estiver estruturado)</p>
+          <p class="phase-sub">Amplificar o que já está funcionando organicamente</p>
+        </div>
+      </div>
+
+      <p class="section-label">Pré-requisitos antes de investir em tráfego</p>
+      <ul class="checklist">
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Perfil arrumado (bio, destaques, posts fixados)</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Pelo menos 12 posts publicados com os quadros definidos</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Produto criado com página de venda funcional</li>
+        <li><i class="ti ti-circle-check check-icon" aria-hidden="true"></i>Pixel do Meta instalado e testado</li>
+      </ul>
+
+      <hr class="divider">
+
+      <p class="section-label">Funil por etapas</p>
+      <div class="task-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div class="task-card">
+          <p class="task-label">Etapa 1 — Alcance</p>
+          <p class="task-text">Impulsionar reels de processo e dicas. Objetivo: aparecer para novas pessoas.</p>
+        </div>
+        <div class="task-card">
+          <p class="task-label">Etapa 2 — Engajamento</p>
+          <p class="task-text">Impulsionar conteúdo que já performou bem. Objetivo: aquecer a audiência.</p>
+        </div>
+        <div class="task-card">
+          <p class="task-label">Etapa 3 — Conversão</p>
+          <p class="task-text">Anúncio direto para o produto. Público: quem interagiu com o perfil nos últimos 30 dias.</p>
+        </div>
+      </div>
+
+      <div class="highlight-row" style="margin-top:12px;">
+        <div class="metric">
+          <p class="metric-label">Orçamento inicial</p>
+          <p class="metric-val">R$30–50/dia</p>
+        </div>
+        <div class="metric">
+          <p class="metric-label">Mínimo recomendado</p>
+          <p class="metric-val">R$1.500/mês</p>
+        </div>
+        <div class="metric">
+          <p class="metric-label">Pausar campanha</p>
+          <p class="metric-val">Nunca +48h</p>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <p class="warn-text"><i class="ti ti-info-circle" aria-hidden="true"></i> Tráfego amplifica o que já funciona — não corrige um perfil desorganizado. Por isso as fases 1 e 2 precisam vir antes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.phase-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
